@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uppa FX - Currency Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #00e99a;
+            --panel: #0b1210;
+            --border: #123b2b;
+            --muted: #83958b;
+        }
+
+        body {
+            background: #050a08;
+            color: #e8f5ee;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 57px;
+            background: #080e0b;
+            border-bottom: 1px solid #15251d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            color: var(--green);
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 7px;
+            letter-spacing: 1.5px;
+            color: #82958a;
+            margin-top: 3px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 5px;
+            background: #101a15;
+            padding: 4px;
+            border: 1px solid #20352a;
+            border-radius: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #a0aea5;
+            padding: 9px 15px;
+            font-size: 11px;
+            border-radius: 20px;
+        }
+
+        .nav-menu a.active {
+            background: #06432f;
+            color: var(--green);
+            border: 1px solid #087b50;
+        }
+
+        .live {
+            color: var(--green);
+            border: 1px solid #203c2c;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            margin: 0 auto 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 13px;
+            color: var(--green);
+            border: 1px solid #075b3d;
+            background: #06271c;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            color: white;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.7;
+            font-size: 12px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 23px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .section-title span {
+            color: var(--green);
+            margin-right: 7px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* CONVERTER */
+
+        .converter {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            padding: 25px;
+        }
+
+        .converter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #1c2a22;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .updated {
+            color: var(--muted);
+            font-size: 10px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            color: #9aaa9f;
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .amount-box {
+            display: flex;
+            align-items: center;
+            background: #060b09;
+            border: 1px solid #24392d;
+            border-radius: 10px;
+            padding: 5px 12px;
+        }
+
+        .amount-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 9px 0;
+        }
+
+        .currency-badge {
+            background: #073d2b;
+            color: var(--green);
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 9px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            margin: 10px 0 22px;
+            flex-wrap: wrap;
+        }
+
+        .quick-buttons span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .quick-buttons button {
+            background: #111c16;
+            border: 1px solid #294033;
+            color: #bdcfc3;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 10px;
+        }
+
+        .quick-buttons button:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .currency-row {
+            display: grid;
+            grid-template-columns: 1fr 45px 1fr;
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        .currency-select select {
+            width: 100%;
+            background: #060b09;
+            border: 1px solid #294033;
+            color: white;
+            border-radius: 9px;
+            padding: 13px 9px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .currency-select select option {
+            background: #101a15;
+        }
+
+        .swap-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #008d5a;
+            color: var(--green);
+            background: #06261b;
+            font-size: 20px;
+        }
+
+        .swap-button:hover {
+            background: #075337;
+        }
+
+        /* RESULT */
+
+        .result-box {
+            background: linear-gradient(110deg, #101c16, #0a1510);
+            border: 1px solid #087b50;
+            border-left: 4px solid var(--green);
+            border-radius: 11px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            color: #91a49a;
+            font-size: 10px;
+            margin-bottom: 7px;
+            gap: 10px;
+        }
+
+        .result-value {
+            color: var(--green);
+            font-size: 25px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .result-detail {
+            color: #94a79c;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .convert-button {
+            width: 100%;
+            background: var(--green);
+            color: #03170e;
+            border: none;
+            border-radius: 9px;
+            padding: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .convert-button:hover {
+            background: #73ffc6;
+        }
+
+        .error {
+            color: #ff8888;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1b2a21;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .small-tag {
+            color: var(--green);
+            background: #06271c;
+            border: 1px solid #07583c;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 9px;
+        }
+
+        /* CHART */
+
+        .chart-info {
+            display: flex;
+            justify-content: space-between;
+            background: #0c1510;
+            border: 1px solid #24392d;
+            border-radius: 10px;
+            padding: 13px;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .chart-info small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .chart-info strong {
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .chart-area {
+            width: 100%;
+            height: 190px;
+        }
+
+        .chart-area svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* POPULAR CURRENCY */
+
+        .popular-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 10px;
+            border: 1px solid #26372d;
+            background: #080e0b;
+            border-radius: 9px;
+            margin-bottom: 9px;
+            gap: 8px;
+        }
+
+        .popular-name {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .currency-icon {
+            background: #14241a;
+            border-radius: 7px;
+            padding: 8px;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .popular-name strong {
+            font-size: 11px;
+        }
+
+        .popular-name small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        .popular-rate {
+            text-align: right;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .popular-rate small {
+            display: block;
+            color: var(--green);
+            margin-top: 4px;
+            font-size: 9px;
+        }
+
+        /* HISTORY */
+
+        .history {
+            margin-bottom: 20px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .history-table th {
+            text-align: left;
+            color: #8b9c91;
+            font-size: 10px;
+            padding: 15px 8px;
+            border-bottom: 1px solid #1b2a21;
+        }
+
+        .history-table td {
+            color: #b6c5bb;
+            padding: 15px 8px;
+            border-bottom: 1px solid #17251c;
+            font-size: 10px;
+        }
+
+        .history-table .green {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .history-table input {
+            width: 100px;
+            background: #101a14;
+            border: 1px solid #294033;
+            color: white;
+            padding: 6px;
+            border-radius: 5px;
+        }
+
+        .action-button {
+            border: none;
+            border-radius: 5px;
+            padding: 6px 9px;
+            color: white;
+            font-size: 10px;
+            margin: 2px;
+        }
+
+        .edit {
+            background: #087b50;
+        }
+
+        .delete {
+            background: #a63838;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .message {
+            background: #103a29;
+            color: var(--green);
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #66776c;
+            padding: 25px;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            .navbar {
+                padding: 12px 4%;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-menu {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                overflow-x: auto;
+            }
+
+            .nav-menu a {
+                padding: 9px 10px;
+            }
+
+            .container {
+                padding: 20px 13px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .currency-row {
+                grid-template-columns: 1fr 40px 1fr;
+                gap: 5px;
+            }
+
+            .currency-select select {
+                font-size: 10px;
+            }
+
+            .converter {
+                padding: 17px;
+            }
+
+            .result-value {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ Uppa FX
+            <small>CURRENCY INTELLIGENCE</small>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#converter" class="active">Konverter</a>
+            <a href="#chart">Grafik Tren</a>
+            <a href="#popular">Kurs Live</a>
+            <a href="#history">Riwayat</a>
+        </div>
+
+        <div class="live">● LIVE MARKET</div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="tag">
+                ✦ KONVERSI PRESISI REAL-TIME GLOBAL
+            </div>
+
+            <h1>
+                Konversi Mata Uang Cepat,<br>
+                <span>Akurat & Biaya Transparan</span>
+            </h1>
+
+            <p>
+                Pantau pergerakan pasar valuta asing secara langsung.
+                Nikmati estimasi nilai<br>
+                tukar dari berbagai mata uang utama dunia.
+            </p>
+
+        </section>
+
+
+        <!-- NOTIFIKASI FLASK -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- KALKULATOR KONVERSI -->
+
+        <section class="card converter" id="converter">
+
+            <div class="converter-header">
+
+                <div class="section-title">
+                    <span>▣</span> Kalkulator Konversi
+                </div>
+
+                <div class="updated" id="updated">
+                    Mengambil data kurs...
+                </div>
+
+            </div>
+
+
+            <form action="{{ url_for('convert') }}" method="POST">
+
+                <label>JUMLAH NOMINAL</label>
+
+                <div class="amount-box">
+
+                    <input
+                        type="number"
+                        name="jumlah"
+                        id="jumlah"
+                        value="1000"
+                        min="0.01"
+                        step="any"
+                        required
+                    >
+
+                    <span class="currency-badge" id="baseBadge">
+                        USD
+                    </span>
+
+                </div>
+
+
+                <div class="quick-buttons">
+
+                    <span>Cepat:</span>
+
+                    <button type="button" data-value="10">10</button>
+                    <button type="button" data-value="100">100</button>
+                    <button type="button" data-value="1000">1.000</button>
+                    <button type="button" data-value="10000">10.000</button>
+                    <button type="button" data-value="100000">100.000</button>
+
+                </div>
+
+
+                <div class="currency-row">
+
+                    <div class="currency-select">
+
+                        <label>MATA UANG ASAL (DARI)</label>
+
+                        <select name="asal" id="asal">
+
+                            {% for currency in currencies %}
+                                <option
+                                    value="{{ currency }}"
+                                    {% if currency == "USD" %}selected{% endif %}
+                                >
+                                    {{ currency }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="swap-button"
+                        id="swap"
+                        aria-label="Tukar mata uang"
+                    >
+                        ⇄
+                    </button>
+
+
+                    <div class="currency-select">
+
+                        <label>MATA UANG TUJUAN (KE)</label>
+
+                        <select name="tujuan" id="tujuan">
+
+                            {% for currency in currencies %}
+                                <option
+                                    value="{{ currency }}"
+                                    {% if currency == "IDR" %}selected{% endif %}
+                                >
+                                    {{ currency }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="error" class="error"></div>
+
+
+                <div class="result-box">
+
+                    <div class="result-top">
+                        <span>HASIL KONVERSI</span>
+                        <span id="rateText">Mengambil kurs...</span>
+                    </div>
+
+                    <div class="result-value" id="hasil">
+                        Menghitung...
+                    </div>
+
+                    <div class="result-detail" id="detail">
+                        Menunggu data kurs...
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="convert-button">
+                    KONVERSI & SIMPAN RIWAYAT
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+
+        <div class="dashboard">
+
+            <!-- GRAFIK -->
+
+            <section class="card" id="chart">
+
+                <div class="panel-header">
+
+                    <div>
+                        <div class="section-title">
+                            <span>▣</span> Grafik Pergerakan Kurs
+                        </div>
+
+                        <small class="muted" id="chartPair">
+                            USD ke IDR
+                        </small>
+                    </div>
+
+                    <span class="small-tag">1D</span>
+
+                </div>
+
+
+                <div class="chart-info">
+
+                    <div>
+                        <small>NILAI KURS</small>
+                        <strong id="chartRate">-</strong>
+                    </div>
+
+                    <div>
+                        <small>SUMBER DATA</small>
+                        <strong>ExchangeRate API</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-area">
+
+                    <svg
+                        viewBox="0 0 600 220"
+                        preserveAspectRatio="none"
+                    >
+
+                        <defs>
+                            <linearGradient
+                                id="gradient"
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                            >
+                                <stop
+                                    offset="0%"
+                                    stop-color="#00e99a"
+                                    stop-opacity=".3"
+                                />
+
+                                <stop
+                                    offset="100%"
+                                    stop-color="#00e99a"
+                                    stop-opacity="0"
+                                />
+                            </linearGradient>
+                        </defs>
+
+
+                        <g
+                            stroke="#203329"
+                            stroke-width="1"
+                            stroke-dasharray="4 5"
+                        >
+                            <line x1="0" y1="30" x2="600" y2="30"/>
+                            <line x1="0" y1="80" x2="600" y2="80"/>
+                            <line x1="0" y1="130" x2="600" y2="130"/>
+                            <line x1="0" y1="180" x2="600" y2="180"/>
+                        </g>
+
+
+                        <path
+                            d="M0 180
+                            C40 150 60 140 100 175
+                            S160 160 200 130
+                            S250 125 290 75
+                            S350 105 390 165
+                            S460 195 490 180
+                            S540 120 600 25
+                            L600 220 L0 220 Z"
+                            fill="url(#gradient)"
+                        />
+
+
+                        <path
+                            d="M0 180
+                            C40 150 60 140 100 175
+                            S160 160 200 130
+                            S250 125 290 75
+                            S350 105 390 165
+                            S460 195 490 180
+                            S540 120 600 25"
+                            fill="none"
+                            stroke="#00e99a"
+                            stroke-width="3"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <small class="muted">
+                    Grafik ilustrasi, bukan data historis aktual.
+                </small>
+
+            </section>
+
+
+            <!-- KURS POPULER -->
+
+            <section class="card" id="popular">
+
+                <div class="panel-header">
+
+                    <div>
+                        <div class="section-title">
+                            <span>▣</span> Kurs Populer
+                        </div>
+
+                        <small class="muted">
+                            Perbandingan terhadap mata uang dasar USD
+                        </small>
+                    </div>
+
+                    <span class="small-tag">LIVE API</span>
+
+                </div>
+
+
+                <div id="popularList">
+
+                    <div class="popular-item">
+                        <span class="muted">
+                            Memuat data kurs...
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIWAYAT KONVERSI -->
+
+        <section class="card history" id="history">
+
+            <div class="panel-header">
+
+                <div class="section-title">
+                    <span>◷</span> Riwayat Konversi Terakhir
+                </div>
+
+                <span class="muted">
+                    Data tersimpan di MySQL
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>WAKTU</th>
+                            <th>JUMLAH ASAL</th>
+                            <th>DARI</th>
+                            <th>HASIL KONVERSI</th>
+                            <th>KE</th>
+                            <th>NILAI TUKAR</th>
+                            <th>CATATAN</th>
+                            <th>AKSI</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for data in riwayat %}
+
+                        <tr>
+
+                            <td>
+                                {{ data.tanggal }}
+                            </td>
+
+                            <td>
+                                {{ "{:,.2f}".format(data.jumlah) }}
+                            </td>
+
+                            <td class="green">
+                                {{ data.mata_uang_asal }}
+                            </td>
+
+                            <td class="green">
+                                {{ "{:,.2f}".format(data.hasil) }}
+                            </td>
+
+                            <td class="green">
+                                {{ data.mata_uang_tujuan }}
+                            </td>
+
+                            <td>
+                                1 {{ data.mata_uang_asal }}
+                                = {{ "{:,.6f}".format(data.kurs) }}
+                                {{ data.mata_uang_tujuan }}
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="{{ url_for('update', id=data.id) }}"
+                                    method="POST"
+                                >
+
+                                    <input
+                                        type="text"
+                                        name="catatan"
+                                        value="{{ data.catatan or '' }}"
+                                        placeholder="Catatan"
+                                    >
+
+                                    <button
+                                        class="action-button edit"
+                                        type="submit"
+                                    >
+                                        Edit
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="{{ url_for('delete', id=data.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Hapus riwayat ini?')"
+                                >
+
+                                    <button
+                                        class="action-button delete"
+                                        type="submit"
+                                    >
+                                        Hapus
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td
+                                colspan="8"
+                                style="text-align:center;color:#82958a"
+                            >
+                                Belum ada riwayat konversi.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        UPPA FX © 2026 | CURRENCY INTELLIGENCE
+
+        <br>
+
+        Powered by Python Flask & MySQL
+
+        <br><br>
+
+        Exchange Rates Provided by
+
+        <a
+            href="https://www.exchangerate-api.com"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            ExchangeRate-API
+        </a>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT EKSTERNAL -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
